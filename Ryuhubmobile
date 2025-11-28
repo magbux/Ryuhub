@@ -1,0 +1,273 @@
+loadstring([[
+--// Load Rayfield Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+--// Window Setup
+local Window = Rayfield:CreateWindow({
+    Name = "Ryu/sai Script Hub",
+    LoadingTitle = "Loading n0xxi's Hub...",
+    LoadingSubtitle = "By ryusai⁉️",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = nil,
+        FileName = "YourHubSettings"
+    },
+    Discord = {
+        Enabled = false,
+        Invite = "",
+        RememberJoins = true
+    },
+    KeySystem = false,
+    KeySettings = {
+        Title = "Key Required",
+        Subtitle = "Enter your key below",
+        Note = "credits to the owners of these scripts",
+        FileName = "KeyFile",
+        SaveKey = true,
+        GrabKeyFromSite = false,
+        Key = { "roryumaxx" }
+    }
+})
+
+-- Helper function for safe loadstring execution
+local function SafeLoad(url)
+    local success, result = pcall(function()
+        return loadstring(game:HttpGet(url, true))()
+    end)
+    if not success then
+        Rayfield:Notify({
+            Title = "Error",
+            Content = "Failed to load script: "..url,
+            Duration = 5,
+            Image = 4483362458
+        })
+    end
+end
+
+--// Tab 1: Main Scripts
+local MainTab = Window:CreateTab("Main", 4483362458)
+MainTab:CreateSection("Main Scripts")
+
+MainTab:CreateButton({
+    Name = "Infinite Yield",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source") end
+})
+
+MainTab:CreateButton({
+    Name = "Universal ESP",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/wa0101/Roblox-ESP/refs/heads/main/esp.lua") end
+})
+
+MainTab:CreateButton({
+    Name = "Rejoin",
+    Callback = function()
+        pcall(function()
+            local TeleportService = game:GetService("TeleportService")
+            local player = game.Players.LocalPlayer
+            TeleportService:Teleport(game.PlaceId, player)
+        end)
+    end
+})
+
+--// Tab 2: Fun
+local FunTab = Window:CreateTab("Fun", 4483345998)
+FunTab:CreateSection("Weird Stuff")
+
+FunTab:CreateButton({
+    Name = "r15 fly Animation",
+    Callback = function() loadstring(game:HttpGet("https://github.com/Sinister-Scripts/Roblox-Exploits/raw/refs/heads/main/FE-Animated-Mobile-Fly"))() end
+})
+
+FunTab:CreateButton({
+    Name = "Ball Roll",
+    Callback = function() SafeLoad("https://pastebin.com/raw/BZr9bGDy") end
+})
+
+FunTab:CreateButton({
+    Name = "R6 Energize GUI",
+    Callback = function() loadstring(game:HttpGet(('https://pastebin.com/raw/1p6xnBNf'),true))() end
+})
+
+FunTab:CreateButton({
+    Name = "killer anim",
+    Callback = function() loadstring(game:HttpGet("https://pastefy.app/riYch0rX/raw"))() end
+})
+
+FunTab:CreateButton({
+    Name = "psycho anim",
+    Callback = function() loadstring(game:HttpGet("https://pastefy.app/YJITpCRA/raw"))() end
+})
+
+FunTab:CreateButton({
+    Name = "fake lag",
+    Callback = function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fake-lag-41217"))() end
+})
+
+--// Tab 3: Player
+local PlayerTab = Window:CreateTab("Player", 4483345998)
+PlayerTab:CreateSection("Player Options")
+
+PlayerTab:CreateSlider({
+    Name = "Walk Speed",
+    Range = {16, 200},
+    Increment = 1,
+    Suffix = "Speed",
+    CurrentValue = 16,
+    Flag = "WalkSpeedSlider",
+    Callback = function(Value)
+        pcall(function()
+            local char = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
+            char:WaitForChild("Humanoid").WalkSpeed = Value
+        end)
+    end
+})
+
+PlayerTab:CreateSlider({
+    Name = "Jump Power",
+    Range = {50, 200},
+    Increment = 1,
+    Suffix = "Power",
+    CurrentValue = 50,
+    Flag = "JumpPowerSlider",
+    Callback = function(Value)
+        pcall(function()
+            local char = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
+            char:WaitForChild("Humanoid").JumpPower = Value
+        end)
+    end
+})
+
+PlayerTab:CreateButton({
+    Name = "Invisible GUI",
+    Callback = function() SafeLoad("https://pastebin.com/raw/vP6CrQJj") end
+})
+
+--// Tab 4: Forsaken
+local ForsakenTab = Window:CreateTab("Forsaken", 4483345998)
+ForsakenTab:CreateSection("Forsaken Scripts")
+
+ForsakenTab:CreateButton({
+    Name = "Frost GUI",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/Actualmrp/FW-Forsaken-V2.0-Rep/refs/heads/main/FrostwareForsakenV2.0Source.txt") end
+})
+
+ForsakenTab:CreateButton({
+    Name = "Space GUI",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/ago106/SpaceHub/refs/heads/main/loader.lua") end
+})
+
+ForsakenTab:CreateButton({
+    Name = "Bobby Hub",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/BobJunior1/ForsakenBoi/refs/heads/main/B0bbyHub") end
+})
+
+ForsakenTab:CreateButton({
+    Name = "rifton",
+    Callback = function() loadstring(game:HttpGet("https://rifton.top/loader.lua"))() end
+})
+
+--// Tab 5: Grace
+local GraceTab = Window:CreateTab("Grace", 4483345998)
+GraceTab:CreateSection("Grace Scripts")
+
+GraceTab:CreateButton({
+    Name = "???",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/brawler-567/GameSenseScripts/refs/heads/main/MainUPD.lua"))() end
+})
+
+--// Tab 6: Natural Disaster Survival
+local NDS_Tab = Window:CreateTab("Natural Disaster Survival", 4483345998)
+NDS_Tab:CreateSection("Natural Disaster Survival Scripts")
+
+NDS_Tab:CreateButton({
+    Name = "Black Hole Script",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/GoofyBlox/GoofyZ/refs/heads/main/Best/Vortex.lua") end
+})
+
+NDS_Tab:CreateButton({
+    Name = "Auto Win Script",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/Codexxscripts/Script/refs/heads/main/Protected_7867058958573066.lua.txt") end
+})
+
+NDS_Tab:CreateButton({
+    Name = "Plutonium Auto Farm",
+    Callback = function() SafeLoad("https://raw.githubusercontent.com/PawsThePaw/Plutonium.AA/main/Plutonium.Loader.lua") end
+})
+
+--// Tab 7: Natural Disaster Survival
+local NDS_Tab = Window:CreateTab("ink game", 4483345998)
+NDS_Tab:CreateSection("ink game script") 
+
+NDS_Tab:CreateButton({
+    Name = "ringta",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/wefwef127382/inkgames.github.io/refs/heads/main/ringta.lua"))() end
+})
+
+NDS_Tab:CreateButton({
+    Name = "vapeware",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/inkgame.lua", true))() end
+})
+
+--// Tab 8: Natural Disaster Survival
+local NDS_Tab = Window:CreateTab("die of death", 4483345998)
+NDS_Tab:CreateSection("die of death script")
+
+NDS_Tab:CreateButton({
+    Name = "???",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Pro666Pro/Die-Of-Death/refs/heads/main/txt.txt"))() end
+})
+
+--// Tab 6: Natural Disaster Survival
+local NDS_Tab = Window:CreateTab("99 forest", 4483345998)
+NDS_Tab:CreateSection("99 days in the forest script")
+
+NDS_Tab:CreateButton({
+    Name = "overflow",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/OverflowBGSI/Overflow/refs/heads/main/loader.txt"))() end
+})
+
+--// Tab 6: Natural Disaster Survival
+local NDS_Tab = Window:CreateTab("sewh", 4483345998)
+NDS_Tab:CreateSection("sewh scripts")
+
+NDS_Tab:CreateButton({
+    Name = "rehub",
+    Callback = function() loadstring(game:HttpGet("https://re-hub-loader.netlify.app"))() end
+})
+
+--// Tab 6: Natural Disaster Survival
+local NDS_Tab = Window:CreateTab("jjk shenanigans", 4483345998)
+NDS_Tab:CreateSection("jjk shenanigans script" )
+
+NDS_Tab:CreateButton({
+    Name = "moveset??",
+    Callback = function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Jujutsu-Shenanigans-Super-Tze-Moveset-38861"))() end
+})
+NDS_Tab:CreateSection("tsb script" )
+NDS_Tab:CreateButton({
+    Name = "tsb moveset",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/damir512/whendoesbrickdie/main/tspno.txt",true))() end
+})
+NDS_Tab:CreateButton({
+    Name = "black goku moveset",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Nova2ezz/BlackGoku/refs/heads/main/Protected_5687298824595816.lua"))() end
+})
+NDS_Tab:CreateButton({
+    Name = "sung suho moveset",
+    Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/sparksnaps/Sung-Suho/refs/heads/main/Lua"))() end
+})
+
+--// Notification on load
+Rayfield:Notify({
+    Title = "Rayfield Hub Loaded!",
+    Content = "Welcome to your custom hub!",
+    Duration = 5,
+    Image = 4483362458,
+    Actions = {
+        Ignore = {
+            Name = "Okay!",
+            Callback = function() end
+        }
+    }
+})
+]])()
